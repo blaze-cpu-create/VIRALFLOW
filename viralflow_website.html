@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="VIRALFLOW — short-form video editing for creators and brands across the Balkans.">
+<title>VIRALFLOW — Short-form Video Editing</title>
+<style>
+:root{--bg:#080808;--panel:#111;--line:#292929;--muted:#a5a5a5;--white:#f5f5f5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:2px;font-size:23px}
+.logo span{color:#8d8d8d}
+nav{display:flex;gap:28px;color:#c9c9c9;font-size:13px}
+nav a:hover,.muted-link:hover{color:white}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:8px 11px;border-radius:8px}
+.hero{min-height:620px;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center;padding:90px 0}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#aaa;text-transform:uppercase}
+h1{font-size:clamp(48px,7vw,86px);line-height:.98;letter-spacing:-4px;margin:22px 0}
+h1 em{font-style:normal;color:#858585}
+.lead{max-width:520px;color:#b7b7b7;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:4px;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;border:1px solid white;transition:.2s}
+.btn.primary{background:white;color:#080808}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{border-color:#555;color:#eee}
+.hero-art{min-height:390px;border:1px solid #333;background:linear-gradient(145deg,#1d1d1d,#090909 65%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #414141;transform:rotate(-28deg);width:130%;height:42%;left:-15%}
+.hero-art:before{top:15%}.hero-art:after{bottom:8%;left:-10%}
+.art-word{font-size:clamp(45px,7vw,82px);font-weight:900;letter-spacing:-5px;z-index:1;text-align:center}
+.art-word small{display:block;font-size:10px;letter-spacing:5px;color:#aaa;margin-top:14px}
+section{padding:92px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin:10px 0}
+.section-desc{max-width:390px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);padding:27px;min-height:205px}
+.number{font-size:11px;color:#888;letter-spacing:2px}
+.card h3{font-size:20px;margin:28px 0 9px}
+.card p{color:var(--muted);font-size:14px;margin:0}
+.platforms{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.pill{border:1px solid #444;padding:8px 13px;border-radius:30px;font-size:11px;color:#ccc}
+.portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.sample{aspect-ratio:4/5;background:linear-gradient(145deg,#292929,#090909);border:1px solid #393939;display:flex;align-items:end;padding:20px;position:relative;overflow:hidden}
+.sample:before{content:"";position:absolute;width:170%;height:1px;background:#555;transform:rotate(-55deg);top:45%;left:-30%}
+.sample span{z-index:1;font-weight:800;font-size:18px}
+.sample small{display:block;color:#aaa;font-size:10px;letter-spacing:2px;font-weight:400;margin-top:5px}
+.note{color:#858585;font-size:12px;margin-top:14px}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.package{border:1px solid #333;background:#101010;padding:27px}
+.package.featured{border-color:#eee}
+.package h3{font-size:20px;margin:8px 0}
+.package .price{font-size:30px;font-weight:800;margin:18px 0 5px}
+.package .price small{font-size:11px;color:#999;font-weight:400}
+.package ul{padding-left:18px;color:#bbb;font-size:13px;min-height:105px}
+.package li{margin:8px 0}
+.package .btn{width:100%;margin-top:10px}
+.formbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;background:#101010;border:1px solid #333;padding:35px}
+form{display:grid;gap:13px}
+label{font-size:11px;color:#aaa;letter-spacing:1px;text-transform:uppercase}
+input,select,textarea{width:100%;padding:13px;background:#080808;border:1px solid #393939;color:white;border-radius:3px;font:inherit;font-size:14px}
+textarea{min-height:100px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.status{font-size:12px;color:#bdbdbd;min-height:20px}
+footer{padding:35px 0;color:#888;font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){
+ nav{display:none;position:absolute;top:76px;left:0;right:0;background:#080808;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}.menu{display:block}
+ .hero{grid-template-columns:1fr;padding:65px 0;gap:30px}.hero-art{min-height:260px}
+ .grid,.portfolio,.packages{grid-template-columns:1fr}
+ .section-head{display:block}.formbox{grid-template-columns:1fr;padding:23px}
+ .sample{aspect-ratio:16/9}.form-row{grid-template-columns:1fr}
+ h1{letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#home">VIRAL<span>FLOW</span>.</a>
+  <button class="menu" id="menuBtn" aria-label="Open menu">MENU</button>
+  <nav id="navLinks">
+   <a href="#services">Services</a><a href="#work">Portfolio</a><a href="#packages">Packages</a><a href="#order">Order</a>
+  </nav>
+ </div>
+</header>
+<main>
+ <div class="wrap hero" id="home">
+  <div>
+   <div class="eyebrow">Short-form video editing · The Balkans</div>
+   <h1>MAKE EVERY<br><em>VIDEO</em> COUNT.</h1>
+   <p class="lead">We turn your raw footage into engaging short-form content made for TikTok, Instagram Reels and YouTube Shorts.</p>
+   <div class="actions"><a class="btn primary" href="#order">Start a project ↗</a><a class="btn secondary" href="#work">View our work</a></div>
+  </div>
+  <div class="hero-art"><div class="art-word">VIRALFLOW<small>YOUR CONTENT. BETTER EDITED.</small></div></div>
+ </div>
+
+ <section id="services">
+  <div class="wrap">
+   <div class="section-head"><div><div class="eyebrow">01 / What we do</div><h2>CONTENT THAT<br>KEEPS MOVING.</h2></div><p class="section-desc">Clean edits, strong pacing and clear messaging — designed to help creators and small brands present their content professionally.</p></div>
+   <div class="grid">
+    <article class="card"><div class="number">01 — SHORT-FORM</div><h3>TikTok & Reels</h3><p>Vertical videos with captions, cuts, music and a clear flow that keeps the message moving.</p></article>
+    <article class="card"><div class="number">02 — YOUTUBE</div><h3>YouTube Shorts</h3><p>Short, focused edits that adapt your footage for the Shorts format.</p></article>
+    <article class="card"><div class="number">03 — BRAND CONTENT</div><h3>Small business videos</h3><p>Product, service and behind-the-scenes edits for brands building their online presence.</p></article>
+   </div>
+   <div class="platforms"><span class="pill">TIKTOK</span><span class="pill">INSTAGRAM REELS</span><span class="pill">YOUTUBE SHORTS</span></div>
+  </div>
+ </section>
+
+ <section id="work">
+  <div class="wrap">
+   <div class="section-head"><div><div class="eyebrow">02 / Selected work</div><h2>THE PORTFOLIO.</h2></div><p class="section-desc">A preview of the editing styles we are developing. Demo examples will be added here as they are completed.</p></div>
+   <div class="portfolio">
+    <div class="sample"><span>CREATOR EDIT<small>DEMO SLOT 01</small></span></div>
+    <div class="sample"><span>PRODUCT STORY<small>DEMO SLOT 02</small></span></div>
+    <div class="sample"><span>FAST-PACED CUT<small>DEMO SLOT 03</small></span></div>
+   </div>
+   <p class="note">These are placeholders, not finished client projects. We will replace them with real demo videos before publishing the portfolio.</p>
+  </div>
+ </section>
+
+ <section id="packages">
+  <div class="wrap">
+   <div class="section-head"><div><div class="eyebrow">03 / Monthly editing</div><h2>BUILT FOR CONSISTENCY.</h2></div><p class="section-desc">Starting package ideas. Final prices and deliverables will be confirmed after we test editing time and workflow.</p></div>
+   <div class="packages">
+    <article class="package"><div class="number">STARTER</div><h3>Get moving</h3><div class="price">4 videos <small>/ month</small></div><ul><li>Short-form editing</li><li>Captions and basic cuts</li><li>One revision per video</li></ul><a class="btn secondary" href="#order">Ask about Starter</a></article>
+    <article class="package featured"><div class="number">GROWTH</div><h3>Stay consistent</h3><div class="price">8 videos <small>/ month</small></div><ul><li>Short-form editing</li><li>Captions, cuts and music</li><li>One revision per video</li></ul><a class="btn primary" href="#order">Ask about Growth</a></article>
+    <article class="package"><div class="number">CUSTOM</div><h3>Your workflow</h3><div class="price">Custom</div><ul><li>For different content needs</li><li>Discuss video length and style</li><li>Scope confirmed before work</li></ul><a class="btn secondary" href="#order">Request a quote</a></article>
+   </div>
+  </div>
+ </section>
+
+ <section id="order">
+  <div class="wrap">
+   <div class="formbox">
+    <div><div class="eyebrow">04 / Start a project</div><h2>LET'S MAKE<br>IT FLOW.</h2><p class="section-desc">Tell us a little about the videos you need. This demo form prepares a message for you to review and send — it does not submit or store your information.</p></div>
+    <form id="orderForm">
+     <div class="form-row">
+      <div><label for="client">Name / brand</label><input id="client" name="client" placeholder="Your name or brand" required></div>
+      <div><label for="platform">Platform</label><select id="platform" name="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>Multiple platforms</option></select></div>
+     </div>
+     <div class="form-row">
+      <div><label for="videos">Videos per month</label><select id="videos" name="videos"><option>4 videos</option><option>8 videos</option><option>12 videos</option><option>Not sure yet</option></select></div>
+      <div><label for="contact">Contact method</label><input id="contact" name="contact" placeholder="Email or social handle" required></div>
+     </div>
+     <div><label for="details">What do you need?</label><textarea id="details" name="details" placeholder="Tell us about your content, style and deadline..."></textarea></div>
+     <button class="btn primary" type="submit">Prepare request ↗</button>
+     <div class="status" id="status" aria-live="polite"></div>
+    </form>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap foot"><a class="logo" href="#home">VIRAL<span>FLOW</span>.</a><span>SHORT-FORM VIDEO EDITING · THE BALKANS</span><span>© <span id="year"></span> VIRALFLOW</span></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('orderForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ const message=[
+  'VIRALFLOW PROJECT REQUEST',
+  'Name / brand: '+f.get('client'),
+  'Platform: '+f.get('platform'),
+  'Videos per month: '+f.get('videos'),
+  'Contact: '+f.get('contact'),
+  'Details: '+(f.get('details')||'Not provided')
+ ].join('\n');
+ try{
+  await navigator.clipboard.writeText(message);
+  document.getElementById('status').textContent='Request summary copied. You can paste it into your email or social message to VIRALFLOW.';
+ }catch(err){
+  document.getElementById('status').textContent='Your request is ready. Copy the details from the fields and send them through your chosen contact channel.';
+ }
+});
+</script>
+</body>
+</html>
